@@ -115,6 +115,33 @@ app.post('/api/notes', async (req, res) => {
 });
 
 
+/**
+ * GET /api/notes
+ * Retrieve all notes
+ * Response: { success: boolean, notes: array, count: number }
+ */
+app.get('/api/notes', async (req, res) => {
+  try {
+    // Read all notes from storage
+    const notes = await readNotes();
+    
+    // Send success response with notes
+    res.status(200).json({
+      success: true,
+      notes: notes,
+      count: notes.length
+    });
+    
+  } catch (error) {
+    console.error('Error retrieving notes:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to retrieve notes'
+    });
+  }
+});
+
+
 // Temporary test page - Remove before deployment
 app.get('/api-test', (req, res) => {
   res.send(`
@@ -123,20 +150,38 @@ app.get('/api-test', (req, res) => {
     <head>
       <title>API Test</title>
       <style>
-        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
-        input, textarea { width: 100%; padding: 8px; margin: 10px 0; }
-        button { padding: 10px 20px; background: #0D7C66; color: white; border: none; cursor: pointer; }
-        #response { margin-top: 20px; padding: 10px; background: #f0f0f0; white-space: pre-wrap; }
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; }
+        input, textarea { width: 100%; padding: 8px; margin: 10px 0; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #0D7C66; color: white; border: none; cursor: pointer; margin: 5px; }
+        button:hover { background: #00695C; }
+        .section { background: #f5f5f5; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        #response { margin-top: 20px; padding: 10px; background: #fff; border: 1px solid #ddd; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+        .note { background: white; padding: 15px; margin: 10px 0; border-left: 4px solid #0D7C66; }
       </style>
     </head>
     <body>
-      <h1>Test POST /api/notes</h1>
-      <input type="text" id="title" placeholder="Note title">
-      <textarea id="content" rows="4" placeholder="Note content"></textarea>
-      <button onclick="createNote()">Create Note</button>
-      <div id="response"></div>
+      <h1>API Testing Dashboard</h1>
+      
+      <div class="section">
+        <h2>➕ CREATE Note (POST /api/notes)</h2>
+        <input type="text" id="title" placeholder="Note title">
+        <textarea id="content" rows="4" placeholder="Note content"></textarea>
+        <button onclick="createNote()">Create Note</button>
+      </div>
+      
+      <div class="section">
+        <h2>READ Notes (GET /api/notes)</h2>
+        <button onclick="getNotes()">Get All Notes</button>
+        <div id="notes-display"></div>
+      </div>
+      
+      <div class="section">
+        <h3>API Response:</h3>
+        <div id="response">Response will appear here...</div>
+      </div>
       
       <script>
+        // CREATE note
         async function createNote() {
           const title = document.getElementById('title').value;
           const content = document.getElementById('content').value;
@@ -150,10 +195,47 @@ app.get('/api-test', (req, res) => {
             
             const data = await response.json();
             document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+            
+            // Clear form on success
+            if (data.success) {
+              document.getElementById('title').value = '';
+              document.getElementById('content').value = '';
+              getNotes(); // Refresh notes display
+            }
           } catch (error) {
             document.getElementById('response').textContent = 'Error: ' + error.message;
           }
         }
+        
+        // READ notes
+        async function getNotes() {
+          try {
+            const response = await fetch('/api/notes');
+            const data = await response.json();
+            
+            document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+            
+            // Display notes nicely
+            const notesDisplay = document.getElementById('notes-display');
+            if (data.success && data.notes.length > 0) {
+              notesDisplay.innerHTML = '<h3>Your Notes (' + data.count + '):</h3>' +
+                data.notes.map(note => 
+                  '<div class="note">' +
+                  '<strong>' + note.title + '</strong><br>' +
+                  note.content + '<br>' +
+                  '<small>ID: ' + note.id + '</small>' +
+                  '</div>'
+                ).join('');
+            } else {
+              notesDisplay.innerHTML = '<p>No notes yet. Create one above!</p>';
+            }
+          } catch (error) {
+            document.getElementById('response').textContent = 'Error: ' + error.message;
+          }
+        }
+        
+        // Load notes on page load
+        getNotes();
       </script>
     </body>
     </html>
