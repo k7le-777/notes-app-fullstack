@@ -72,5 +72,5 @@ notes-app-fullstack/
 ## Author
 Ryan Burns
 
-## 📄 License
+## License
 MIT
