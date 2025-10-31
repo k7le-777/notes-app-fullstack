@@ -1,4 +1,3 @@
-/* ===== RESET & BASE STYLES ===== */
 * {
   margin: 0;
   padding: 0;
@@ -13,7 +12,6 @@ body {
   color: #333;
 }
 
-/* ===== HEADER ===== */
 header {
   text-align: center;
   margin-bottom: 30px;
@@ -25,14 +23,12 @@ header h1 {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* ===== MAIN CONTAINER ===== */
 main {
   max-width: 800px;
   margin: 0 auto;
   width: 100%;
 }
 
-/* ===== SECTIONS ===== */
 section {
   background: white;
   border-radius: 12px;
@@ -48,7 +44,6 @@ section h2 {
   font-size: 1.5rem;
 }
 
-/* ===== FORM STYLES ===== */
 #note-form {
   display: flex;
   flex-direction: column;
@@ -100,7 +95,6 @@ section h2 {
   transform: scale(0.98);
 }
 
-/* ===== NOTES DISPLAY ===== */
 #notes-container {
   display: flex;
   flex-direction: column;
@@ -115,7 +109,6 @@ section h2 {
   font-style: italic;
 }
 
-/* ===== NOTE CARD ===== */
 .note-card {
   background: #f9f9f9;
   border-left: 4px solid #0D7C66;
@@ -179,9 +172,6 @@ section h2 {
   background: #da190b;
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
-
-/* Tablets and smaller desktops */
 @media (max-width: 768px) {
   body {
     padding: 15px;
@@ -204,7 +194,6 @@ section h2 {
   }
 }
 
-/* Mobile devices */
 @media (max-width: 480px) {
   body {
     padding: 10px;
@@ -249,7 +238,6 @@ section h2 {
   }
 }
 
-/* Very small screens */
 @media (max-width: 320px) {
   header h1 {
     font-size: 1.3rem;
