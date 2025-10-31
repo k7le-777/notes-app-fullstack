@@ -1,0 +1,267 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0D7C66 0%, #00695C 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: white;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== MAIN CONTAINER ===== */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+section h2 {
+  color: #0D7C66;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+/* ===== FORM STYLES ===== */
+#note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+#note-form input,
+#note-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+#note-form input:focus,
+#note-form textarea:focus {
+  outline: none;
+  border-color: #0D7C66;
+  box-shadow: 0 0 0 3px rgba(13, 124, 102, 0.1);
+}
+
+#note-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+#note-form button {
+  width: 100%;
+  padding: 12px 24px;
+  background: #0D7C66;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+#note-form button:hover {
+  background: #00695C;
+}
+
+#note-form button:active {
+  transform: scale(0.98);
+}
+
+/* ===== NOTES DISPLAY ===== */
+#notes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.no-notes {
+  text-align: center;
+  color: #999;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+/* ===== NOTE CARD ===== */
+.note-card {
+  background: #f9f9f9;
+  border-left: 4px solid #0D7C66;
+  border-radius: 8px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.note-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.note-card h3 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.note-card p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  word-wrap: break-word;
+}
+
+.note-card .note-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.note-card button {
+  flex: 1;
+  min-width: 100px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.note-card .edit-btn {
+  background: #0D7C66;
+  color: white;
+}
+
+.note-card .edit-btn:hover {
+  background: #00695C;
+}
+
+.note-card .delete-btn {
+  background: #f44336;
+  color: white;
+}
+
+.note-card .delete-btn:hover {
+  background: #da190b;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets and smaller desktops */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  section h2 {
+    font-size: 1.3rem;
+  }
+  
+  #note-form button {
+    width: 100%;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  section {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  #note-form {
+    gap: 12px;
+  }
+
+  #note-form input,
+  #note-form textarea {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  #note-form button {
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  .note-card .note-actions {
+    flex-direction: column;
+  }
+
+  .note-card button {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  section {
+    padding: 12px;
+  }
+
+  #note-form input,
+  #note-form textarea,
+  #note-form button {
+    font-size: 0.9rem;
+  }
+}
