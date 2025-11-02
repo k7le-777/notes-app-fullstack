@@ -251,13 +251,13 @@ app.get('/api-test', (req, res) => {
       </div>
       
       <div class="section">
-        <h2>📖 READ Notes (GET /api/notes)</h2>
+        <h2>READ Notes (GET /api/notes)</h2>
         <button onclick="getNotes()">Refresh Notes</button>
         <div id="notes-display"></div>
       </div>
       
       <div class="section">
-        <h3>📡 API Response:</h3>
+        <h3>API Response:</h3>
         <div id="response">Response will appear here...</div>
       </div>
       
@@ -329,7 +329,7 @@ app.get('/api-test', (req, res) => {
                 // Edit button
                 const editBtn = document.createElement('button');
                 editBtn.className = 'edit';
-                editBtn.textContent = '✏️ Edit';
+                editBtn.textContent = 'Edit';
                 editBtn.onclick = function() { showEditForm(note.id, note.title, note.content); };
                 noteDiv.appendChild(editBtn);
                 
@@ -351,12 +351,12 @@ app.get('/api-test', (req, res) => {
                 editForm.appendChild(editContent);
                 
                 const saveBtn = document.createElement('button');
-                saveBtn.textContent = '💾 Save';
+                saveBtn.textContent = 'Save';
                 saveBtn.onclick = function() { updateNote(note.id); };
                 editForm.appendChild(saveBtn);
                 
                 const cancelBtn = document.createElement('button');
-                cancelBtn.textContent = '❌ Cancel';
+                cancelBtn.textContent = 'Cancel';
                 cancelBtn.onclick = function() { hideEditForm(note.id); };
                 editForm.appendChild(cancelBtn);
                 
