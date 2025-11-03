@@ -172,6 +172,82 @@ section h2 {
   background: #da190b;
 }
 
+/* ===== EDIT FORM WITHIN NOTE CARD ===== */
+.edit-form {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border: 2px solid #0D7C66;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.edit-form input,
+.edit-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #b2dfdb;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  margin-bottom: 12px;
+  background: white;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus {
+  outline: none;
+  border-color: #0D7C66;
+  box-shadow: 0 0 0 3px rgba(13, 124, 102, 0.1);
+}
+
+.edit-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.edit-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+}
+
+.edit-form button:last-child {
+  margin-right: 0;
+}
+
+.edit-form .edit-btn,
+.edit-form button:first-of-type {
+  background: #0D7C66;
+  color: white;
+}
+
+.edit-form .edit-btn:hover,
+.edit-form button:first-of-type:hover {
+  background: #00695C;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.edit-form .delete-btn,
+.edit-form button:last-of-type {
+  background: #757575;
+  color: white;
+}
+
+.edit-form .delete-btn:hover,
+.edit-form button:last-of-type:hover {
+  background: #616161;
+  transform: translateY(-1px);
+}
+
 @media (max-width: 768px) {
   body {
     padding: 15px;
