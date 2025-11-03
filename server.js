@@ -217,48 +217,102 @@ app.put('/api/notes/:id', async (req, res) => {
 });
 
 
+
+app.delete('/api/notes/:id', async (req, res) => {
+  try {
+    // Extract ID from URL parameter
+    const { id } = req.params;
+    
+    // Read existing notes
+    const notes = await readNotes();
+    
+    // Find the note index
+    const noteIndex = notes.findIndex(note => note.id === id);
+    
+    // Check if note exists
+    if (noteIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: 'Note not found'
+      });
+    }
+    
+    // Remove the note from array
+    notes.splice(noteIndex, 1);
+    
+    // Save updated array to file
+    await writeNotes(notes);
+    
+    // Send success response
+    res.status(200).json({
+      success: true,
+      message: 'Note deleted successfully'
+    });
+    
+  } catch (error) {
+    console.error('Error deleting note:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to delete note'
+    });
+  }
+});
+
+
 // Temporary test page - Remove before deployment
 app.get('/api-test', (req, res) => {
   res.send(`
     <!DOCTYPE html>
     <html>
     <head>
-      <title>API Test</title>
+      <title>API Test - Full CRUD</title>
       <style>
-        body { font-family: Arial; max-width: 900px; margin: 50px auto; padding: 20px; }
-        input, textarea { width: 100%; padding: 8px; margin: 10px 0; box-sizing: border-box; }
-        button { padding: 10px 20px; background: #0D7C66; color: white; border: none; cursor: pointer; margin: 5px; border-radius: 5px; }
-        button:hover { background: #00695C; }
+        body { font-family: Arial; max-width: 900px; margin: 50px auto; padding: 20px; background: #f0f0f0; }
+        input, textarea { width: 100%; padding: 8px; margin: 10px 0; box-sizing: border-box; border: 2px solid #ddd; border-radius: 4px; }
+        input:focus, textarea:focus { outline: none; border-color: #0D7C66; }
+        button { padding: 10px 20px; background: #0D7C66; color: white; border: none; cursor: pointer; margin: 5px; border-radius: 5px; font-weight: 600; }
+        button:hover { background: #00695C; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         button.edit { background: #2196F3; }
         button.edit:hover { background: #0b7dda; }
-        .section { background: #f5f5f5; padding: 20px; margin: 20px 0; border-radius: 8px; }
-        #response { margin-top: 20px; padding: 10px; background: #fff; border: 1px solid #ddd; white-space: pre-wrap; max-height: 400px; overflow-y: auto; font-size: 12px; }
-        .note { background: white; padding: 15px; margin: 10px 0; border-left: 4px solid #0D7C66; border-radius: 4px; }
-        .note-title { font-weight: bold; font-size: 16px; margin-bottom: 8px; }
-        .note-content { color: #555; margin-bottom: 10px; white-space: pre-wrap; }
-        .note-meta { font-size: 11px; color: #999; }
-        .edit-form { display: none; background: #e8f5e9; padding: 15px; margin-top: 10px; border-radius: 4px; }
+        button.delete { background: #f44336; }
+        button.delete:hover { background: #da190b; }
+        .section { background: white; padding: 25px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .section h2 { color: #0D7C66; margin-top: 0; }
+        #response { margin-top: 20px; padding: 15px; background: #fff; border: 1px solid #ddd; white-space: pre-wrap; max-height: 400px; overflow-y: auto; font-size: 12px; border-radius: 4px; font-family: monospace; }
+        .note { background: #fafafa; padding: 20px; margin: 15px 0; border-left: 4px solid #0D7C66; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .note:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .note-title { font-weight: bold; font-size: 18px; margin-bottom: 10px; color: #333; }
+        .note-content { color: #555; margin-bottom: 12px; white-space: pre-wrap; line-height: 1.6; }
+        .note-meta { font-size: 11px; color: #999; margin-bottom: 12px; }
+        .note-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .edit-form { display: none; background: #e8f5e9; padding: 15px; margin-top: 10px; border-radius: 4px; border: 2px solid #0D7C66; }
+        .stats { background: #0D7C66; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .stats h3 { margin: 0; font-size: 24px; }
       </style>
     </head>
     <body>
-      <h1>🧪 API Testing Dashboard</h1>
+      <h1>🧪 Full CRUD API Testing Dashboard</h1>
+      
+      <div class="stats">
+        <h3 id="note-count">Loading...</h3>
+      </div>
       
       <div class="section">
         <h2>➕ CREATE Note (POST /api/notes)</h2>
         <input type="text" id="title" placeholder="Note title">
         <textarea id="content" rows="4" placeholder="Note content"></textarea>
-        <button onclick="createNote()">Create Note</button>
+        <button onclick="createNote()">✅ Create Note</button>
       </div>
       
       <div class="section">
-        <h2>READ Notes (GET /api/notes)</h2>
-        <button onclick="getNotes()">Refresh Notes</button>
+        <h2>📖 READ Notes (GET /api/notes)</h2>
+        <button onclick="getNotes()">🔄 Refresh Notes</button>
         <div id="notes-display"></div>
       </div>
       
       <div class="section">
-        <h3>API Response:</h3>
-        <div id="response">Response will appear here...</div>
+        <h3>📡 API Response:</h3>
+        <div id="response">Responses will appear here...</div>
       </div>
       
       <script>
@@ -266,6 +320,11 @@ app.get('/api-test', (req, res) => {
         async function createNote() {
           const title = document.getElementById('title').value;
           const content = document.getElementById('content').value;
+          
+          if (!title.trim() || !content.trim()) {
+            alert('Please enter both title and content');
+            return;
+          }
           
           try {
             const response = await fetch('/api/notes', {
@@ -275,15 +334,17 @@ app.get('/api-test', (req, res) => {
             });
             
             const data = await response.json();
-            document.getElementById('response').textContent = 'POST Response:\\n' + JSON.stringify(data, null, 2);
+            document.getElementById('response').textContent = '✅ POST Response:\\n' + JSON.stringify(data, null, 2);
             
             if (data.success) {
               document.getElementById('title').value = '';
               document.getElementById('content').value = '';
               getNotes();
+            } else {
+              alert('Error: ' + data.error);
             }
           } catch (error) {
-            document.getElementById('response').textContent = 'Error: ' + error.message;
+            document.getElementById('response').textContent = '❌ Error: ' + error.message;
           }
         }
         
@@ -293,13 +354,18 @@ app.get('/api-test', (req, res) => {
             const response = await fetch('/api/notes');
             const data = await response.json();
             
-            document.getElementById('response').textContent = 'GET Response:\\n' + JSON.stringify(data, null, 2);
+            document.getElementById('response').textContent = '📖 GET Response:\\n' + JSON.stringify(data, null, 2);
+            
+            // Update stats
+            document.getElementById('note-count').textContent = 
+              data.count === 0 ? 'No notes yet' : 
+              data.count === 1 ? '1 Note' : 
+              data.count + ' Notes';
             
             const notesDisplay = document.getElementById('notes-display');
             if (data.success && data.notes.length > 0) {
-              notesDisplay.innerHTML = '<h3>Your Notes (' + data.count + '):</h3>';
+              notesDisplay.innerHTML = '<h3 style="color: #0D7C66; margin-top: 20px;">Your Notes:</h3>';
               
-              // Build notes using DOM methods (safer than string concatenation)
               data.notes.forEach(note => {
                 const noteDiv = document.createElement('div');
                 noteDiv.className = 'note';
@@ -320,18 +386,31 @@ app.get('/api-test', (req, res) => {
                 // Metadata
                 const metaDiv = document.createElement('div');
                 metaDiv.className = 'note-meta';
-                metaDiv.textContent = 'ID: ' + note.id + ' | Created: ' + new Date(note.createdAt).toLocaleString();
+                metaDiv.textContent = '🆔 ' + note.id + ' | 📅 Created: ' + new Date(note.createdAt).toLocaleString();
                 if (note.updatedAt) {
-                  metaDiv.textContent += ' | Updated: ' + new Date(note.updatedAt).toLocaleString();
+                  metaDiv.textContent += ' | ✏️ Updated: ' + new Date(note.updatedAt).toLocaleString();
                 }
                 noteDiv.appendChild(metaDiv);
+                
+                // Actions container
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'note-actions';
                 
                 // Edit button
                 const editBtn = document.createElement('button');
                 editBtn.className = 'edit';
-                editBtn.textContent = 'Edit';
+                editBtn.textContent = '✏️ Edit';
                 editBtn.onclick = function() { showEditForm(note.id, note.title, note.content); };
-                noteDiv.appendChild(editBtn);
+                actionsDiv.appendChild(editBtn);
+                
+                // Delete button
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete';
+                deleteBtn.textContent = '🗑️ Delete';
+                deleteBtn.onclick = function() { deleteNote(note.id, note.title); };
+                actionsDiv.appendChild(deleteBtn);
+                
+                noteDiv.appendChild(actionsDiv);
                 
                 // Edit form
                 const editForm = document.createElement('div');
@@ -351,12 +430,12 @@ app.get('/api-test', (req, res) => {
                 editForm.appendChild(editContent);
                 
                 const saveBtn = document.createElement('button');
-                saveBtn.textContent = 'Save';
+                saveBtn.textContent = '💾 Save Changes';
                 saveBtn.onclick = function() { updateNote(note.id); };
                 editForm.appendChild(saveBtn);
                 
                 const cancelBtn = document.createElement('button');
-                cancelBtn.textContent = 'Cancel';
+                cancelBtn.textContent = '❌ Cancel';
                 cancelBtn.onclick = function() { hideEditForm(note.id); };
                 editForm.appendChild(cancelBtn);
                 
@@ -364,15 +443,15 @@ app.get('/api-test', (req, res) => {
                 notesDisplay.appendChild(noteDiv);
               });
             } else {
-              notesDisplay.innerHTML = '<p>No notes yet. Create one above!</p>';
+              notesDisplay.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">📝 No notes yet. Create your first note above!</p>';
             }
           } catch (error) {
-            document.getElementById('response').textContent = 'Error: ' + error.message;
+            document.getElementById('response').textContent = '❌ Error: ' + error.message;
           }
         }
         
         // Show edit form
-        function showEditForm(id, title, content) {
+        function showEditForm(id) {
           document.getElementById('edit-form-' + id).style.display = 'block';
         }
         
@@ -386,6 +465,11 @@ app.get('/api-test', (req, res) => {
           const title = document.getElementById('edit-title-' + id).value;
           const content = document.getElementById('edit-content-' + id).value;
           
+          if (!title.trim() || !content.trim()) {
+            alert('Title and content cannot be empty');
+            return;
+          }
+          
           try {
             const response = await fetch('/api/notes/' + id, {
               method: 'PUT',
@@ -394,14 +478,41 @@ app.get('/api-test', (req, res) => {
             });
             
             const data = await response.json();
-            document.getElementById('response').textContent = 'PUT Response:\\n' + JSON.stringify(data, null, 2);
+            document.getElementById('response').textContent = '✏️ PUT Response:\\n' + JSON.stringify(data, null, 2);
             
             if (data.success) {
               hideEditForm(id);
               getNotes();
+            } else {
+              alert('Error: ' + data.error);
             }
           } catch (error) {
-            document.getElementById('response').textContent = 'Error: ' + error.message;
+            document.getElementById('response').textContent = '❌ Error: ' + error.message;
+          }
+        }
+        
+        // DELETE note
+        async function deleteNote(id, title) {
+          // Confirmation dialog
+          if (!confirm('Are you sure you want to delete "' + title + '"?\\n\\nThis action cannot be undone.')) {
+            return;
+          }
+          
+          try {
+            const response = await fetch('/api/notes/' + id, {
+              method: 'DELETE'
+            });
+            
+            const data = await response.json();
+            document.getElementById('response').textContent = '🗑️ DELETE Response:\\n' + JSON.stringify(data, null, 2);
+            
+            if (data.success) {
+              getNotes(); // Refresh the list
+            } else {
+              alert('Error: ' + data.error);
+            }
+          } catch (error) {
+            document.getElementById('response').textContent = '❌ Error: ' + error.message;
           }
         }
         
