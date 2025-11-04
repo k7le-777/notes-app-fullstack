@@ -182,7 +182,7 @@ curl -X DELETE http://localhost:3000/api/notes/1234567890
 
 ---
 
-## 🌐 Deployment on Render.com
+## Deployment on Render.com
 
 ### Step 1: Prepare Your Code
 
@@ -230,7 +230,7 @@ curl -X DELETE http://localhost:3000/api/notes/1234567890
 
 ---
 
-## 🤔 Challenges & Learnings
+## Challenges & Learnings
 
 ### Technical Challenges Overcome
 
@@ -291,8 +291,8 @@ curl -X DELETE http://localhost:3000/api/notes/1234567890
 
 **[Ryan B]**
 
-- 🔗 LinkedIn: [https://www.linkedin.com/in/ryan-burns-rb/]
-- 🐙 GitHub: [k7le-777](https://github.com/k7le-777?tab=repositories)
+- LinkedIn: [https://www.linkedin.com/in/ryan-burns-rb/]
+- GitHub: [k7le-777](https://github.com/k7le-777?tab=repositories)
 
 ---
 
@@ -343,12 +343,9 @@ If you encounter any issues or have questions:
 
 ---
 
-**⭐ If you found this project helpful, please consider giving it a star on GitHub!**
+**If you found this project helpful, please consider giving it a star on GitHub!**
 
 ---
-
-*Built with 💚 and dedication to learning*
-```
 
 **Save the file.**
 
@@ -360,7 +357,7 @@ If you encounter any issues or have questions:
 
 ---
 
-## 🔒 **Step 3: Verify `.gitignore` is Complete**
+## **Step 3: Verify `.gitignore` is Complete**
 
 **Open `.gitignore` and ensure it has:**
 ```

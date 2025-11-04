@@ -37,11 +37,6 @@ async function readNotes() {
   }
 }
 
-/**
- * Write notes to data.json file
- * @param {Array} notes - Array of note objects to save
- * @returns {Promise<void>}
- */
 async function writeNotes(notes) {
   try {
     const data = JSON.stringify({ notes }, null, 2);
