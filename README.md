@@ -220,7 +220,7 @@ curl -X DELETE http://localhost:3000/api/notes/1234567890
 
 6. **Wait for deployment** (2-3 minutes)
 
-7. **Copy your live URL:** `https://notes-app-xxxx.onrender.com`
+7. **Copy your live URL:** `https://notes-app-46em.onrender.com`
 
 ### Step 3: Verify Deployment
 
@@ -350,10 +350,7 @@ If you encounter any issues or have questions:
 **Save the file.**
 
 **Replace placeholders:**
-- `[your-github-repo-url]` - Your actual GitHub repository URL
-- `[Your Name]` - Your real name
-- `[your.email@example.com]` - Your email
-- LinkedIn, Portfolio, GitHub links - Your actual profiles
+- `https://github.com/k7le-777/notes-app-fullstack` Your actual GitHub repository URL
 
 ---
 
